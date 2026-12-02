@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>냥이제로 설치 안내</title>
+<meta name="description" content="냥이제로(Wi-Fi·블루투스 감지) 설치 파일과 설치 방법, 사용 안내 영상">
+<meta name="theme-color" content="#C9F5E4">
+<meta property="og:title" content="냥이제로 설치 안내">
+<meta property="og:description" content="시험 시간, 주변 신호를 한눈에. 감독교사용 앱 냥이제로">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(assets/fonts/Pretendard-Regular.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:500;font-display:swap;src:url(assets/fonts/Pretendard-Medium.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url(assets/fonts/Pretendard-SemiBold.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(assets/fonts/Pretendard-Bold.subset.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url(assets/fonts/Pretendard-ExtraBold.subset.woff2) format("woff2")}
+:root{
+  /* 짜임: 제품 소개 페이지. 머리의 신호 물결 → 옆으로 넘기는 기능 카드(넘기는 만큼 카드와 바탕색이 반응) → 어두운 영상 구획
+     → 옆으로 넘기는 설치 단계(위의 진행 줄이 따라 채워진다) → 문제 해결 → 앱 정보. 색은 앱의 민트·청록, 노란색은 알림에만. */
+  --paper:#F4FAF7; --ink:#013B37; --deep:#012A27; --soft:#3B625C; --mute:#6B837D; --line:#D5E6DF;
+  --mint:#AEF3D8; --mint2:#D9F9EC; --amber:#FCBA05; --cream:#FFF6D6; --white:#FFFFFF; --bezel:#06302C; --pen:#E5352B;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --wrap:min(1160px, 100% - 40px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+img{height:auto}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+[id]{scroll-margin-top:96px}
+.wrap{width:var(--wrap);margin-inline:auto}
+.nb{white-space:nowrap}
+
+/* 위쪽 줄: 떠 있는 알약 */
+.nav{position:sticky;top:12px;z-index:50;width:var(--wrap);margin:12px auto -76px;height:64px;display:flex;align-items:center;gap:22px;padding:0 10px 0 18px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 24px rgba(1,59,55,.08);transition:box-shadow .3s,background .3s}
+.nav.scrolled{background:rgba(255,255,255,.86);box-shadow:0 12px 34px rgba(1,59,55,.16)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:10px}
+.nav nav{display:flex;gap:26px;font-size:15px;font-weight:600;color:var(--soft)}
+.nav nav a{text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;letter-spacing:-.01em;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#02514B;transform:translateY(-2px)}
+.btn.sm{font-size:14.5px;padding:11px 18px}
+.btn.lg{font-size:18px;line-height:1.25;padding:15px 30px 15px 24px;box-shadow:0 16px 34px rgba(1,59,55,.26)}
+.btn.lg small{display:block;font-size:12.5px;font-weight:500;opacity:.8;letter-spacing:0}
+.btn.ghost{font-size:17px;padding:15px 24px;background:rgba(255,255,255,.7);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(1,59,55,.16)}
+.btn.ghost:hover{background:#fff;transform:translateY(-2px)}
+.btn.light{background:var(--mint);color:var(--ink);font-size:18px;line-height:1.25;padding:15px 30px 15px 24px}
+.btn.light:hover{background:#C6F8E4;transform:translateY(-2px)}
+.btn.light small{display:block;font-size:12.5px;font-weight:500;opacity:.75}
+.btn[aria-disabled="true"]{background:#9DB5AE;box-shadow:none;cursor:not-allowed;transform:none}
+.btn svg{flex:none}
+
+/* 머리 */
+.hero{position:relative;overflow:hidden;--cx:74%;--cy:50%;
+  background:
+    repeating-radial-gradient(circle at var(--cx) var(--cy), rgba(1,59,55,.07) 0 1.5px, transparent 1.5px 120px),
+    radial-gradient(circle at var(--cx) var(--cy), #B4F2DB 0, #CDF7E6 440px, #E3FAF1 880px, var(--paper) 1320px)}
+.pulse{position:absolute;left:var(--cx);top:var(--cy);width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;border:2px solid rgba(1,59,55,.2);animation:ripple 6s linear infinite;pointer-events:none}
+.pulse.b{animation-delay:-3s}
+@keyframes ripple{from{transform:scale(.5);opacity:0}12%{opacity:1}to{transform:scale(4.6);opacity:0}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;padding-block:150px 150px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 14px 6px 8px;font-size:14.5px;font-weight:700}
+.tag img{width:24px;height:24px;border-radius:7px}
+h1{font-weight:800;font-size:clamp(48px,5vw,74px);line-height:1.1;letter-spacing:-.045em;margin:20px 0 22px}
+.lead{font-size:clamp(17px,1.7vw,20px);line-height:1.65;color:var(--soft);max-width:26em;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.meta span{font-size:13.5px;font-weight:600;color:var(--soft);background:rgba(1,59,55,.06);border-radius:999px;padding:5px 12px}
+.notice{margin-top:18px;font-size:14.5px;line-height:1.6;color:var(--ink);background:var(--cream);border-radius:14px;padding:11px 16px;max-width:31em;font-weight:500;display:flex;gap:10px}
+.notice::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-top:8px}
+.stage{position:relative;height:620px}
+.ph{position:absolute;left:50%;border:9px solid var(--bezel);border-radius:38px;background:var(--bezel);overflow:hidden;box-shadow:0 34px 80px rgba(1,59,55,.3);will-change:transform}
+.ph img{width:100%;border-radius:29px}
+.ph.c{width:278px;margin-left:-139px;top:0;z-index:3;transform:translateY(calc(var(--sy,0) * -.05px))}
+.ph.l{width:218px;margin-left:-318px;top:104px;z-index:1;transform:translateY(calc(var(--sy,0) * -.11px)) rotate(-8deg)}
+.ph.r{width:218px;margin-left:100px;top:122px;z-index:2;transform:translateY(calc(var(--sy,0) * -.16px)) rotate(8deg)}
+.float{position:absolute;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #fff;border-radius:18px;padding:11px 16px 11px 11px;font-weight:700;font-size:15px;letter-spacing:-.01em;box-shadow:0 16px 36px rgba(1,59,55,.18);animation:bob 5s ease-in-out infinite alternate}
+.float i{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--mint)}
+.float.a{left:0;top:66px}.float.a i{background:var(--amber)}
+.float.b{right:-4px;top:330px;animation-delay:-1.6s}
+.float.c{left:22px;bottom:54px;animation-delay:-3.2s}.float.c i{background:var(--ink);color:#fff}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(7px)}}
+
+/* 숫자 띠 */
+.stats{position:relative;z-index:2;margin-top:-64px}
+.stats ul{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:30px;box-shadow:0 20px 60px rgba(1,59,55,.1);border:1px solid rgba(1,59,55,.05)}
+.stats li{padding:30px 30px 28px;border-right:1px solid var(--line)}
+.stats li:last-child{border-right:0}
+.stats b{display:block;font-size:clamp(34px,4vw,50px);line-height:1.1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats b small{font-size:.5em;font-weight:700;margin-left:2px;letter-spacing:-.02em}
+.stats span{display:block;margin-top:8px;font-size:15px;color:var(--mute);font-weight:500}
+
+/* 구획 공통 */
+section{padding-block:110px}
+h2{font-weight:800;font-size:clamp(32px,4.6vw,54px);line-height:1.18;letter-spacing:-.04em;text-wrap:balance}
+.sub{margin-top:14px;color:var(--soft);font-size:18px;font-weight:500}
+.sub small{display:block;margin-top:4px;font-size:14px;font-weight:400;opacity:.8}
+.head{margin-bottom:44px}
+.head.center{text-align:center}
+
+/* 옆으로 넘기는 줄(공통): 넘기는 만큼 --d(가운데에서 떨어진 정도), --a(그 크기)가 바뀐다 */
+.hs{--w:min(84vw,600px)}
+.hs-track{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(20px, calc(50% - var(--w) / 2)) 96px;margin-bottom:-56px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.hs-track::-webkit-scrollbar{display:none}
+.hs-track.drag{scroll-snap-type:none;cursor:grabbing;scroll-behavior:auto;user-select:none}
+.hs-track > *{flex:none;width:var(--w);scroll-snap-align:center;min-width:0;--d:0;--a:0}
+.hs-ui{position:relative;z-index:1;display:flex;align-items:center;gap:18px;width:var(--wrap);max-width:680px;margin:6px auto 0}
+.hs-count{font-weight:700;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:4.2em}
+.hs-count b{color:var(--ink);font-size:20px;font-weight:800}
+.hs-bar{flex:1;height:4px;border-radius:2px;background:rgba(1,59,55,.12);overflow:hidden}
+.hs-bar i{display:block;height:100%;width:100%;border-radius:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(calc(.12 + var(--p,0) * .88));transition:transform .15s linear}
+.hs-btn{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(1,59,55,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.hs-btn:hover{background:var(--ink);color:#fff;transform:scale(1.06)}
+.hs-btn:disabled{opacity:.35;cursor:default;transform:none;background:#fff;color:var(--ink)}
+
+/* 주요 기능 */
+#features{--tint:#FFF0B8;background:linear-gradient(180deg,var(--paper) 0,var(--tint) 34%,var(--tint) 66%,var(--paper) 100%);transition:--tint .6s;padding-bottom:90px;overflow:hidden}
+@property --tint{syntax:"<color>";inherits:true;initial-value:#FFF0B8}
+/* 넓은 화면: 구획을 화면에 붙잡아 두고, 아래로 내리는 만큼 카드 줄이 옆으로 넘어간다(스크립트가 .pinned를 붙인다) */
+.hint-pin{display:none}
+#features.pinned{padding-block:0 90px;overflow:visible;scroll-margin-top:0;background:linear-gradient(180deg,var(--paper) 0,var(--tint) 300px,var(--tint) calc(100% - 300px),var(--paper) 100%)}
+#features.pinned .pin{height:calc(100vh + var(--travel,0px))}
+#features.pinned .pin-in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 14px}
+#features.pinned .head{margin-bottom:8px}
+#features.pinned h2{font-size:clamp(30px,5.2vh,54px)}
+#features.pinned .hs-track{scroll-snap-type:none;padding-block:14px 90px;margin-bottom:-60px}
+#features.pinned .card{height:min(580px,calc(100vh - var(--cut,350px)))}
+#features.pinned .hint-pin{display:inline}
+#features.pinned .hint-swipe{display:none}
+@media (max-height:899px){#features.pinned{--cut:306px}#features.pinned .sub{display:none}}
+.card{position:relative;height:580px;border-radius:38px;overflow:hidden;padding:40px 40px 0;display:flex;flex-direction:column;background:#fff;box-shadow:0 24px 60px rgba(1,59,55,.12);transform:scale(calc(1 - var(--a) * .07));opacity:calc(1 - var(--a) * .35);transition:box-shadow .3s}
+.card .no{font-size:14px;font-weight:800;letter-spacing:.02em;opacity:.55;font-variant-numeric:tabular-nums}
+.card h3{font-size:clamp(25px,3.2vw,32px);line-height:1.25;font-weight:800;letter-spacing:-.035em;margin-top:8px}
+.card p{margin-top:10px;font-size:17px;line-height:1.6;font-weight:500;opacity:.78;max-width:24em}
+.card .vis{position:relative;flex:1;margin-top:26px;display:flex;justify-content:center;align-items:flex-start;transform:translateX(calc(var(--d) * -46px))}
+.peek{width:min(74%,290px);border:8px solid var(--bezel);border-bottom:0;border-radius:32px 32px 0 0;background:var(--bezel);overflow:hidden;box-shadow:0 -10px 50px rgba(1,59,55,.22)}
+.peek img{width:100%;border-radius:24px 24px 0 0}
+.card.alert{background:linear-gradient(165deg,#FFE680 0,#FFCB3A 100%)}
+.card.glass{background:radial-gradient(120% 90% at 80% 10%,#0B6259 0,#013B37 62%);color:#fff}
+.card.glass .peek{border-color:#001F1D;background:#001F1D}
+.card.quiet{background:#fff}
+.card.kinds{background:linear-gradient(165deg,#C8F6E4,#A9F0D4)}
+.card.roam{background:linear-gradient(165deg,#FFF6DD,#F6E7C4)}
+.card.rec{background:linear-gradient(165deg,#DDF4F0,#BFE9E2)}
+.card.tab{background:#fff}
+.rings{position:relative;width:300px;height:300px;margin-top:6px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(1,59,55,.1) 0 1.5px,transparent 1.5px 38px),radial-gradient(circle,var(--mint) 0,var(--mint2) 55%,#fff 72%);display:flex;align-items:center;justify-content:center}
+.rings i{width:96px;height:96px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(1,59,55,.3)}
+.pill{position:absolute;background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:15px;box-shadow:0 10px 26px rgba(1,59,55,.14);white-space:nowrap}
+.pill b{font-weight:800;margin-left:6px;color:var(--mute)}
+.strip{width:100%;background:#fff;border-radius:22px;padding:16px 14px;box-shadow:0 16px 40px rgba(1,59,55,.14)}
+.strip img{width:100%;border-radius:10px}
+.kindrow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.kindrow span{background:rgba(255,255,255,.75);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:700}
+.tabpeek{width:118%;max-width:none;border:8px solid var(--bezel);border-bottom:0;border-radius:26px 26px 0 0;overflow:hidden;box-shadow:0 -10px 50px rgba(1,59,55,.2);margin-left:22%}
+.tabpeek img{width:100%}
+.fine{width:var(--wrap);max-width:680px;margin:34px auto 0;text-align:center;font-size:15px;color:var(--soft);font-weight:500}
+
+/* 사용 순서 */
+#flow{padding-block:40px 110px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
+.flow::before{content:"";position:absolute;left:10%;right:10%;top:33px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--mint),var(--ink))}
+.flow li{position:relative;text-align:center;padding:0 8px}
+.flow i{position:relative;display:flex;width:68px;height:68px;margin:0 auto 16px;border-radius:50%;background:#fff;box-shadow:0 10px 26px rgba(1,59,55,.14),inset 0 0 0 3px var(--ink);align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:24px}
+.flow li:last-child i{background:var(--ink);color:#fff}
+.flow b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.flow span{display:block;font-size:14.5px;color:var(--mute);font-weight:500;margin-top:2px}
+
+/* 영상 */
+#video{background:radial-gradient(1100px 520px at 50% -6%,#0C6058 0,#013B37 58%,#012A27 100%);color:#fff;border-radius:48px;margin-inline:max(10px,calc((100% - 1400px) / 2));padding-block:96px}
+#video .sub{color:#BFE8DC}
+.player{position:relative;max-width:1000px;margin-inline:auto}
+.player::before{content:"";position:absolute;inset:8% 6% -4%;background:#39E0B0;filter:blur(70px);opacity:.28;border-radius:40px}
+.player video{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;background:#DDF7EC;box-shadow:0 40px 120px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
+.chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;max-width:1000px;margin:30px auto 0;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+.chips button{flex:none;scroll-snap-align:start;display:flex;gap:9px;align-items:baseline;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#E9FFF7;font-size:15px;font-weight:600;padding:9px 16px;cursor:pointer;transition:background .2s,color .2s}
+.chips button:hover{background:var(--mint);color:var(--ink)}
+.chips time{font-variant-numeric:tabular-nums;opacity:.6;font-size:13.5px;font-weight:500}
+.fallback{max-width:1000px;margin:10px auto 0;font-size:14px;color:#9CCBBE}
+
+/* 설치 */
+#install{padding-bottom:70px;overflow:hidden}
+.stepper{position:relative;display:grid;grid-template-columns:repeat(5,1fr);width:var(--wrap);max-width:860px;margin:0 auto 18px}
+.stepper::before,.stepper .fill{content:"";position:absolute;left:10%;top:21px;height:4px;border-radius:2px}
+.stepper::before{right:10%;background:rgba(1,59,55,.12)}
+.stepper .fill{width:80%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--sp,0));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.stepper button{position:relative;background:none;border:0;cursor:pointer;color:var(--mute);font-size:14.5px;font-weight:700;padding:0 2px;letter-spacing:-.02em}
+.stepper button i{display:flex;width:46px;height:46px;margin:0 auto 8px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #C9DBD5;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:18px;color:var(--mute);transition:background .3s,color .3s,box-shadow .3s,transform .3s}
+.stepper button.done i{background:var(--ink);color:#fff;box-shadow:none}
+.stepper button.now{color:var(--ink)}
+.stepper button.now i{background:var(--mint);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink);transform:scale(1.14)}
+#install .hs{--w:min(88vw,900px)}
+.slide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:center;min-height:560px;border-radius:38px;background:#fff;padding:46px 46px 46px 52px;box-shadow:0 24px 60px rgba(1,59,55,.1);overflow:hidden;transform:scale(calc(1 - var(--a) * .06));opacity:calc(1 - var(--a) * .45)}
+.slide::before{content:attr(data-n);position:absolute;right:250px;bottom:-70px;font-size:330px;line-height:1;font-weight:800;letter-spacing:-.06em;color:rgba(174,243,216,.42);pointer-events:none}
+.slide > *{position:relative}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:800;background:var(--ink);color:#fff;border-radius:999px;padding:5px 13px}
+.badge em{font-style:normal;font-weight:600;opacity:.7}
+.slide h3{font-size:clamp(26px,3.4vw,36px);line-height:1.22;font-weight:800;letter-spacing:-.04em;margin:16px 0 14px}
+.slide p{font-size:18px;line-height:1.65;color:var(--soft);font-weight:500;max-width:22em}
+.slide p b,.faq b,.note b{color:var(--ink);font-weight:700}
+.slide .also{margin-top:14px;font-size:15.5px;color:var(--mute);padding-left:14px;border-left:3px solid var(--mint)}
+.screen{width:250px;margin-inline:auto;border:8px solid var(--bezel);border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 22px 50px rgba(1,59,55,.22);transform:translateX(calc(var(--d) * -34px)) rotate(calc(var(--d) * 5deg))}
+.screen img{width:100%}
+.perm{margin-top:18px;display:grid;gap:8px;max-width:24em}
+.perm div{display:grid;grid-template-columns:5.4em 1fr;gap:10px;background:var(--paper);border-radius:14px;padding:10px 14px;font-size:15px;line-height:1.55}
+.perm dt{font-weight:800}.perm dd{color:var(--soft);font-weight:500}
+.go{display:inline-flex;margin-top:20px;font-weight:700;text-underline-offset:5px}
+.note{width:var(--wrap);max-width:900px;margin:44px auto 0;display:grid;grid-template-columns:56px 1fr;gap:18px;background:var(--cream);border-radius:28px;padding:26px 30px 28px 26px}
+.note > i{width:56px;height:56px;border-radius:18px;background:var(--amber);display:flex;align-items:center;justify-content:center}
+.note h3{font-size:20px;line-height:1.4;font-weight:800;letter-spacing:-.02em}
+.note p{margin-top:6px;color:var(--soft);font-weight:500;font-size:16.5px}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-weight:700;font-size:15px}
+.path span{background:#fff;border-radius:10px;padding:5px 12px;box-shadow:0 2px 8px rgba(1,59,55,.08)}
+.path em{font-style:normal;color:var(--mute)}
+
+/* 문제 해결 */
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:60px;align-items:start}
+.two .head{position:sticky;top:110px;margin:0}
+.faq{display:grid;gap:12px}
+.faq details{background:#fff;border-radius:22px;box-shadow:0 6px 20px rgba(1,59,55,.06);transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 14px 36px rgba(1,59,55,.12)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 22px 20px 26px;font-weight:700;font-size:18px;line-height:1.45;letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:34px;height:34px;border-radius:50%;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12M6 12h12' stroke='%23013B37' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s,background-color .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--mint)}
+.faq .a{padding:0 26px 22px;color:var(--soft);font-weight:500;font-size:16.5px;max-width:40em}
+.faq .a p + p{margin-top:8px}
+
+/* 앱 정보 */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:#fff;border-radius:24px;padding:22px 24px 24px;box-shadow:0 6px 20px rgba(1,59,55,.06)}
+.tile dt{font-size:14px;color:var(--mute);font-weight:600}
+.tile dd{margin-top:6px;font-size:19px;line-height:1.4;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile dd small{display:block;font-size:14.5px;font-weight:500;color:var(--mute);margin-top:2px;letter-spacing:0}
+.tile.wide{grid-column:1 / -1;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+.tile.wide dd{grid-column:1}
+.hash{font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;line-height:1.6;font-weight:400;letter-spacing:0;word-break:normal;overflow-wrap:normal}
+.copy{grid-column:2;grid-row:1 / span 2;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--mint);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.copy:hover{background:#C6F8E4}
+.tile.qr{grid-column:1 / -1;display:flex;gap:20px;align-items:center}
+.tile.qr div{line-height:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tile.qr p{font-size:15.5px;color:var(--soft);font-weight:500}
+
+/* 마지막 */
+.final{position:relative;overflow:hidden;border-radius:48px;margin:0 max(10px,calc((100% - 1400px) / 2)) 30px;padding:90px 20px;text-align:center;color:#fff;
+  background:repeating-radial-gradient(circle at 50% 120%,rgba(174,243,216,.12) 0 1.5px,transparent 1.5px 110px),radial-gradient(900px 500px at 50% 120%,#0E6A60 0,#013B37 60%,#012A27 100%)}
+.final img{width:72px;height:72px;border-radius:20px;margin:0 auto 22px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.final h2{font-size:clamp(34px,5.4vw,64px)}
+.final .cta{justify-content:center}
+.final .meta{justify-content:center}
+.final .meta span{background:rgba(255,255,255,.1);color:#CFEFE5}
+footer{padding:26px 0 50px;color:var(--mute);font-size:14px;line-height:1.7;text-align:center}
+footer strong{display:block;color:var(--soft);font-weight:600;margin-top:6px}
+
+/* 화면을 내릴 때 살짝 올라오며 자리 잡는다(보이는 채로 움직이기만 한다) */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{transform:translateY(34px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .rv.in{transform:none}
+}
+
+@media (max-width:980px){
+  .nav nav{display:none}
+  .hero{--cx:50%;--cy:72%}
+  .hero .wrap{grid-template-columns:1fr;padding-block:120px 110px;gap:36px}
+  h1{font-size:clamp(34px,10.8vw,72px)}
+  .stage{height:500px}
+  .ph.c{width:226px;margin-left:-113px}
+  .ph.l{width:176px;margin-left:-258px;top:86px}
+  .ph.r{width:176px;margin-left:82px;top:100px}
+  .float{font-size:13.5px;padding:8px 13px 8px 8px;border-radius:15px}
+  .float i{width:28px;height:28px;border-radius:9px}
+  .float.a{left:-4px;top:30px}.float.b{right:-4px;top:270px}.float.c{left:6px;bottom:30px}
+  .stats ul{grid-template-columns:repeat(2,1fr)}
+  .stats li{padding:22px 22px 20px}
+  .stats li:nth-child(2){border-right:0}
+  .stats li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  section{padding-block:80px}
+  .card{height:540px;padding:32px 30px 0;border-radius:32px}
+  #video{border-radius:34px;padding-block:70px}
+  .slide{grid-template-columns:1fr;gap:26px;padding:34px 28px 36px;min-height:0;border-radius:32px;align-content:start}
+  .slide::before{right:-10px;bottom:-40px;font-size:240px}
+  .screen{width:min(62vw,236px)}
+  .two{grid-template-columns:1fr;gap:30px}
+  .two .head{position:static}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .final{border-radius:34px;padding:70px 20px}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .btn.lg,.btn.light{width:100%}
+  .btn.ghost{width:100%}
+  .flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .flow::before{top:23px}
+  .flow i{width:48px;height:48px;font-size:18px;margin-bottom:10px}
+  .flow b{font-size:14px}
+  .flow span{display:none}
+  .stepper button{font-size:12.5px}
+  .stepper button i{width:38px;height:38px;font-size:15px}
+  .stepper::before,.stepper .fill{top:17px}
+  .note{grid-template-columns:1fr;padding:24px 22px 26px}
+  .tiles{grid-template-columns:1fr}
+  .tile.wide{grid-template-columns:1fr}
+  .copy{grid-column:1;grid-row:auto;justify-self:start}
+  .hs-ui{gap:12px}
+  .rings{width:260px;height:260px}
+}
+@media (prefers-reduced-motion:reduce){.pulse{display:none}.float{animation:none}html{scroll-behavior:auto}.card,.slide,.screen,.card .vis{transform:none!important;opacity:1!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="">냥이제로</a>
+  <nav aria-label="이 페이지의 차례">
+    <a href="#features">기능</a>
+    <a href="#video">사용 영상</a>
+    <a href="#install">설치 방법</a>
+    <a href="#help">문제 해결</a>
+    <a href="#info">앱 정보</a>
+  </nav>
+  <a class="btn dark sm" href="nyangizero-1.5.apk" download data-apk>APK 내려받기</a>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <span class="pulse" aria-hidden="true"></span><span class="pulse b" aria-hidden="true"></span>
+    <div class="wrap">
+      <div>
+        <span class="tag"><img src="assets/icon.png" alt="">냥이제로 · 감독교사용 앱</span>
+        <h1>시험 시간,<br>주변 신호를 한눈에</h1>
+        <p class="lead">고사실 주변의 <span class="nb">Wi-Fi</span>·블루투스 신호를 감지해 화면으로 알려 줍니다.</p>
+        <div class="cta">
+          <a class="btn dark lg" href="nyangizero-1.5.apk" download data-apk>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>APK 내려받기<small>버전 1.5 · 2.0 MB</small></span>
+          </a>
+          <a class="btn ghost" href="#video">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            사용 영상 보기
+          </a>
+        </div>
+        <p class="notice" id="apk-note" hidden></p>
+        <div class="meta"><span>Android 10 이상</span><span>휴대전화 · 태블릿</span><span>2026. 12. 2. 배포</span></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="ph l"><img src="assets/app-start.webp" alt="" width="720" height="1520"></div>
+        <div class="ph r"><img src="assets/app-watch.webp" alt="" width="720" height="1624"></div>
+        <div class="ph c"><img src="assets/app-alert.webp" alt="" width="720" height="1624"></div>
+        <div class="float a"><i><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="13" r="1.8" fill="#013B37"/><path d="M8.800 16.200a4.500 4.500 0 0 1 0-6.400M15.200 9.800a4.500 4.500 0 0 1 0 6.400M6 19a8.500 8.500 0 0 1 0-12M18 7a8.500 8.500 0 0 1 0 12" fill="none" stroke="#013B37" stroke-width="2" stroke-linecap="round"/></svg></i>새 핫스팟 감지</div>
+        <div class="float b"><i><svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21a2.200 2.200 0 0 0 4 0M4 3l16 18" fill="none" stroke="#013B37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>소리·진동 없음</div>
+        <div class="float c"><i><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2.500" y="9" width="8" height="6.500" rx="2.600" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.500" y="9" width="8" height="6.500" rx="2.600" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.500 11.500c1-.800 2-.800 3 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>스마트안경 감지</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats wrap rv">
+    <ul>
+      <li><b>5<small>번</small></b><span>한 교시에 누르는 버튼</span></li>
+      <li><b>30<small>초</small></b><span>새 신호를 알리는 기준</span></li>
+      <li><b>0</b><span>알림 소리와 진동</span></li>
+      <li><b>2~3<small>분</small></b><span>설치에 걸리는 시간</span></li>
+    </ul>
+  </div>
+
+  <section id="features">
+    <div class="pin" data-pin><div class="pin-in">
+    <div class="wrap head center rv">
+      <h2>주요 기능</h2>
+      <p class="sub"><span class="hint-swipe">옆으로 넘겨 보세요.</span><span class="hint-pin">아래로 내리면 옆으로 넘어갑니다.</span></p>
+    </div>
+    <div class="hs" data-hs>
+      <div class="hs-track" data-track tabindex="0" aria-label="주요 기능. 옆으로 넘겨 봅니다">
+        <article class="card alert" data-tint="#FFF0B8">
+          <span class="no">01</span>
+          <h3>새 신호가 감지되면<br>화면이 바뀝니다</h3>
+          <p>새 <span class="nb">Wi-Fi</span> 신호가 30초 이상 잡히면 화면이 번쩍인 뒤 노란색으로 바뀝니다.</p>
+          <div class="vis"><div class="peek"><img src="assets/app-alert.webp" alt="새 핫스팟을 알리는 노란색 화면" width="720" height="1624" loading="lazy"></div></div>
+        </article>
+        <article class="card glass" data-tint="#BFEFDF">
+          <span class="no">02</span>
+          <h3>스마트안경 신호 감지</h3>
+          <p>블루투스 신호 가운데 스마트안경만 골라 알립니다. 시험 시작 전에도 알립니다.</p>
+          <div class="vis"><div class="peek"><img src="assets/app-glasses.webp" alt="스마트안경 신호를 알리는 화면" width="720" height="1624" loading="lazy"></div></div>
+        </article>
+        <article class="card quiet" data-tint="#E6F1ED">
+          <span class="no">03</span>
+          <h3>소리 없이, 화면으로만</h3>
+          <p>알림에 소리와 진동이 없습니다.</p>
+          <div class="vis">
+            <div class="rings"><i><svg width="44" height="44" viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21a2.200 2.200 0 0 0 4 0M4 3l16 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
+              <span class="pill" style="left:-18px;top:54px">소리<b>0</b></span><span class="pill" style="right:-14px;bottom:70px">진동<b>0</b></span>
+            </div>
+          </div>
+        </article>
+        <article class="card kinds" data-tint="#C9F5E4">
+          <span class="no">04</span>
+          <h3>기기 종류별 개수</h3>
+          <p>주변의 휴대전화, 시계, 이어폰이 몇 대인지 보여 줍니다.</p>
+          <div class="vis" style="flex-direction:column;align-items:center;justify-content:center;padding-bottom:40px">
+            <div class="strip"><img src="assets/app-kinds.webp" alt="스마트안경, 핫스팟, 전화, 시계, 이어폰, 그 밖의 개수" width="672" height="100" loading="lazy"></div>
+            <div class="kindrow"><span>스마트안경</span><span>핫스팟</span><span>전화</span><span>시계</span><span>이어폰</span><span>그 밖</span></div>
+          </div>
+        </article>
+        <article class="card roam" data-tint="#F8EDD7">
+          <span class="no">05</span>
+          <h3>복도 순회 모드</h3>
+          <p>한 바퀴 돌며 기준을 잡고, 그 뒤 새로 잡히는 신호를 알립니다.</p>
+          <div class="vis"><div class="peek"><img src="assets/app-roam.webp" alt="순회 모드 화면" width="720" height="1624" loading="lazy"></div></div>
+        </article>
+        <article class="card rec" data-tint="#CFEDE8">
+          <span class="no">06</span>
+          <h3>측정 기록과 공유</h3>
+          <p>교시마다 결과가 한 장으로 남고, 글이나 사진으로 공유할 수 있습니다.</p>
+          <div class="vis"><div class="peek"><img src="assets/app-record.webp" alt="측정 기록 화면" width="720" height="1624" loading="lazy"></div></div>
+        </article>
+        <article class="card tab" data-tint="#DDF3EA">
+          <span class="no">07</span>
+          <h3>태블릿에서는 더 넓게</h3>
+          <p><span class="nb">Wi-Fi</span>와 블루투스 목록을 나란히 봅니다.</p>
+          <div class="vis" style="justify-content:flex-start"><div class="tabpeek"><img src="assets/app-tablet.webp" alt="태블릿 화면" width="1600" height="1065" loading="lazy"></div></div>
+        </article>
+      </div>
+      <div class="hs-ui">
+        <span class="hs-count" data-count><b>01</b> / 07</span>
+        <div class="hs-bar" data-bar><i></i></div>
+        <button type="button" class="hs-btn" data-prev aria-label="이전 기능"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="hs-btn" data-next aria-label="다음 기능"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    </div></div>
+    <p class="fine">알림은 확인이 필요한 신호가 있다는 뜻입니다. 누구의 기기인지, 어디에 있는지는 알 수 없습니다.</p>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="head center rv"><h2>한 교시, 버튼 다섯 번</h2></div>
+      <ol class="flow rv">
+        <li><i>1</i><b>새 측정</b><span>시작 화면에서</span></li>
+        <li><i>2</i><b>측정 시작</b><span>측정 정보 입력 후</span></li>
+        <li><i>3</i><b>시험 시작</b><span>시험이 시작될 때</span></li>
+        <li><i>4</i><b>시험 끝</b><span>시험이 끝날 때</span></li>
+        <li><i>5</i><b>끝내기</b><span>측정 기록 저장</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="wrap">
+      <div class="head center rv">
+        <h2>사용 안내 영상</h2>
+        <p class="sub">앱 사용 방법을 영상으로 살펴보세요.<small>(내레이션은 AI 합성 음성입니다.)</small></p>
+      </div>
+      <div class="player rv">
+        <video id="howto" controls playsinline preload="metadata" poster="assets/poster.jpg">
+          <source src="media/howto.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="chips" aria-label="장면 바로 가기">
+        <button type="button" data-t="10.3"><time>0:10</time>전체 순서</button>
+        <button type="button" data-t="19.4"><time>0:19</time>사용 전 준비</button>
+        <button type="button" data-t="34.3"><time>0:34</time>1단계 새 측정</button>
+        <button type="button" data-t="49.2"><time>0:49</time>2단계 측정 시작</button>
+        <button type="button" data-t="59.8"><time>0:59</time>시험 시작 전</button>
+        <button type="button" data-t="72.7"><time>1:12</time>3단계 시험 시작</button>
+        <button type="button" data-t="88.1"><time>1:28</time>화면 보는 법</button>
+        <button type="button" data-t="117.3"><time>1:57</time>알림이 표시되면</button>
+        <button type="button" data-t="146.4"><time>2:26</time>스마트안경 감지</button>
+        <button type="button" data-t="155.7"><time>2:35</time>알림의 의미</button>
+        <button type="button" data-t="165.8"><time>2:45</time>4·5단계 시험 끝, 끝내기</button>
+        <button type="button" data-t="181.4"><time>3:01</time>기록 보기와 공유</button>
+        <button type="button" data-t="196.8"><time>3:16</time>복도 순회</button>
+        <button type="button" data-t="208.4"><time>3:28</time>유의 사항</button>
+      </div>
+      <p class="fallback">재생되지 않으면 <a href="media/howto.mp4">영상 파일을 직접 여세요</a>.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap head center rv">
+      <h2>설치 방법</h2>
+      <p class="sub">다섯 단계, 2~3분이면 끝납니다.</p>
+    </div>
+    <div class="hs" data-hs data-steps>
+      <div class="stepper" data-stepper>
+        <span class="fill"></span>
+        <button type="button" data-go="0"><i>1</i>내려받기</button>
+        <button type="button" data-go="1"><i>2</i>파일 열기</button>
+        <button type="button" data-go="2"><i>3</i>출처 허용</button>
+        <button type="button" data-go="4"><i>4</i>설치</button>
+        <button type="button" data-go="6"><i>5</i>권한 허용</button>
+      </div>
+      <div class="hs-track" data-track tabindex="0" aria-label="설치 단계. 옆으로 넘겨 봅니다">
+        <article class="slide" data-step="0" data-n="1">
+          <div>
+            <span class="badge">1단계</span>
+            <h3>설치 파일 내려받기</h3>
+            <p><b>APK 내려받기</b>를 누르고, 확인 창에서 <b>다운로드</b>를 선택합니다.</p>
+            <p class="also">스토어 밖에서 받는 설치 파일에는 늘 나오는 확인 창입니다.</p>
+          </div>
+          <div class="screen"><img src="assets/step-1.png" width="720" height="1280" loading="lazy" alt="안내 그림: APK 내려받기를 누른 뒤 확인 창에서 다운로드를 누른다"></div>
+        </article>
+        <article class="slide" data-step="1" data-n="2">
+          <div>
+            <span class="badge">2단계</span>
+            <h3>내려받은 파일 열기</h3>
+            <p>다운로드가 끝나면 <b>열기</b>를 누릅니다.</p>
+            <p class="also">놓쳤다면 ‘내 파일’ 앱의 <b>다운로드</b> 폴더에서 nyangizero-1.5.apk를 누르세요.</p>
+          </div>
+          <div class="screen"><img src="assets/step-2.png" width="720" height="1280" loading="lazy" alt="안내 그림: 다운로드 완료 알림의 열기, 또는 다운로드 폴더의 파일을 누른다"></div>
+        </article>
+        <article class="slide" data-step="2" data-n="3">
+          <div>
+            <span class="badge">3단계 <em>1 / 2</em></span>
+            <h3>보안 안내 창에서 ‘설정’</h3>
+            <p>보안을 위해 설치할 수 없다는 창이 나오면 <b>설정</b>을 누릅니다.</p>
+            <p class="also">처음 한 번만 나옵니다. 다음 업데이트 때는 건너뜁니다.</p>
+          </div>
+          <div class="screen"><img src="assets/step-3a.png" width="720" height="1280" loading="lazy" alt="안내 그림: 보안 안내 창에서 설정을 누른다"></div>
+        </article>
+        <article class="slide" data-step="2" data-n="3">
+          <div>
+            <span class="badge">3단계 <em>2 / 2</em></span>
+            <h3>‘이 출처 허용’ 켜기</h3>
+            <p><b>이 출처 허용</b>을 켜고 뒤로 돌아옵니다.</p>
+          </div>
+          <div class="screen"><img src="assets/step-3b.png" width="720" height="1280" loading="lazy" alt="안내 그림: 이 출처 허용을 켠다"></div>
+        </article>
+        <article class="slide" data-step="3" data-n="4">
+          <div>
+            <span class="badge">4단계 <em>1 / 2</em></span>
+            <h3>설치</h3>
+            <p>‘이 앱을 설치하시겠습니까?’ 창에서 <b>설치</b>를 누릅니다.</p>
+          </div>
+          <div class="screen"><img src="assets/step-4a.png" width="720" height="1280" loading="lazy" alt="안내 그림: 설치 확인 창에서 설치를 누른다"></div>
+        </article>
+        <article class="slide" data-step="3" data-n="4">
+          <div>
+            <span class="badge">4단계 <em>2 / 2</em></span>
+            <h3>앱 검사 창이 나오면</h3>
+            <p><b>앱 검사</b>를 누르고, 검사가 끝나면 안내에 따라 설치를 이어 갑니다.</p>
+            <p class="also">이 창이 나오지 않는 기기도 있습니다.</p>
+          </div>
+          <div class="screen"><img src="assets/step-4b.png" width="720" height="1280" loading="lazy" alt="안내 그림: 앱 검사 권장 창에서 앱 검사를 누른다"></div>
+        </article>
+        <article class="slide" data-step="4" data-n="5">
+          <div>
+            <span class="badge">5단계 <em>1 / 2</em></span>
+            <h3>앱을 열고 권한 허용</h3>
+            <p>처음 나오는 권한 요청은 모두 허용합니다. 위치는 <b>정확한 위치</b>, <b>앱 사용 중에만 허용</b>.</p>
+            <dl class="perm">
+              <div><dt>위치</dt><dd>주변 <span class="nb">Wi-Fi</span> 검색에 필요</dd></div>
+              <div><dt>근처 기기</dt><dd>블루투스 신호 검색</dd></div>
+              <div><dt>알림</dt><dd>측정 중 표시</dd></div>
+            </dl>
+          </div>
+          <div class="screen"><img src="assets/step-5a.png" width="720" height="1280" loading="lazy" alt="안내 그림: 위치 권한 요청 창에서 정확한 위치와 앱 사용 중에만 허용을 선택한다"></div>
+        </article>
+        <article class="slide" data-step="4" data-n="5">
+          <div>
+            <span class="badge">5단계 <em>2 / 2</em></span>
+            <h3>설치 완료</h3>
+            <p>이 화면이 나오면 끝났습니다.</p>
+            <a class="go" href="#video">사용 영상 보기</a>
+          </div>
+          <div class="screen"><img src="assets/step-5b.png" width="720" height="1520" loading="lazy" alt="냥이제로 시작 화면"></div>
+        </article>
+      </div>
+      <div class="hs-ui">
+        <span class="hs-count" data-count><b>01</b> / 08</span>
+        <div class="hs-bar" data-bar><i></i></div>
+        <button type="button" class="hs-btn" data-prev aria-label="이전 단계"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="hs-btn" data-next aria-label="다음 단계"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <aside class="note rv" aria-labelledby="samsung">
+      <i aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.400 8.300 8 9.800 4.600-1.500 8-4.800 8-9.800V6z" fill="none" stroke="#013B37" stroke-width="2" stroke-linejoin="round"/><path d="M12 8.500v4.500M12 16.200v.100" fill="none" stroke="#013B37" stroke-width="2.300" stroke-linecap="round"/></svg></i>
+      <div>
+        <h3 id="samsung">삼성 갤럭시에서 설치가 차단되면</h3>
+        <p>‘보안 위험 자동 차단’을 잠시 끄고 다시 설치하세요. <b>설치가 끝나면 꼭 다시 켜 주세요.</b></p>
+        <div class="path"><span>설정</span><em>›</em><span>보안 및 개인정보 보호</span><em>›</em><span>보안 위험 자동 차단</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="help">
+    <div class="wrap two">
+      <div class="head rv"><h2>설치가<br>안 될 때</h2></div>
+      <div class="faq rv">
+        <details>
+          <summary>내려받기 버튼을 눌러도 반응이 없습니다</summary>
+          <div class="a"><p>카카오톡이나 네이버 앱 안에서 연 화면에서는 파일이 받아지지 않는 경우가 많습니다. 메뉴에서 <b>다른 브라우저로 열기</b>를 선택해 Chrome이나 삼성 인터넷에서 다시 시도해 주세요.</p></div>
+        </details>
+        <details>
+          <summary>내려받은 파일이 어디 있는지 모르겠습니다</summary>
+          <div class="a"><p><b>내 파일</b> 앱의 <b>다운로드</b> 폴더를 확인하세요. ‘APK 설치 파일’ 항목에도 표시됩니다. 파일 이름은 nyangizero-1.5.apk입니다.</p></div>
+        </details>
+        <details>
+          <summary>‘보안 위험 자동 차단’ 때문에 설치할 수 없다고 나옵니다</summary>
+          <div class="a"><p>삼성 갤럭시의 보호 기능입니다. <b>설정 › 보안 및 개인정보 보호 › 보안 위험 자동 차단</b>을 잠시 끄고 다시 설치한 뒤, 설치가 끝나면 다시 켜 주세요.</p></div>
+        </details>
+        <details>
+          <summary>‘악성 앱으로 의심’된다며 설치가 막힙니다</summary>
+          <div class="a"><p>국내 삼성 기기에는 스토어 밖 앱의 설치를 막는 기능이 따로 있어 일부 기기에서 차단될 수 있습니다. 기기 모델명과 화면에 나온 문구를 담당 교사에게 알려 주세요.</p></div>
+        </details>
+        <details>
+          <summary>‘앱이 설치되지 않았습니다’라고 나옵니다</summary>
+          <div class="a"><p>저장 공간을 확인하고, 파일을 지운 뒤 다시 내려받아 설치해 보세요.</p><p>Android 10보다 낮은 기기에는 설치되지 않습니다. 버전은 <b>설정 › 휴대전화 정보 › 소프트웨어 정보</b>에서 확인합니다.</p></div>
+        </details>
+        <details>
+          <summary>새 버전이 나오면 어떻게 하나요?</summary>
+          <div class="a"><p>이 페이지에서 새 파일을 받아 같은 순서로 설치하면 됩니다. 기존 앱 위에 덮어 설치되고 측정 기록은 그대로 남습니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="info" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><h2>앱 정보</h2></div>
+      <dl class="tiles rv">
+        <div class="tile"><dt>이름</dt><dd>냥이제로<small>(Wi-Fi·블루투스 감지)</small></dd></div>
+        <div class="tile"><dt>버전</dt><dd>1.5<small>2026. 12. 2. 배포</small></dd></div>
+        <div class="tile"><dt>설치 파일</dt><dd>2.0 MB<small>nyangizero-1.5.apk</small></dd></div>
+        <div class="tile"><dt>지원 기기</dt><dd>Android 10 이상<small>휴대전화, 태블릿</small></dd></div>
+        <div class="tile"><dt>사용 권한</dt><dd>위치 · 근처 기기 · 알림<small>인터넷 권한 없음</small></dd></div>
+        <div class="tile"><dt>만든 사람</dt><dd>오민열<small>영주제일고등학교</small></dd></div>
+        <div class="tile wide"><dt>파일 확인값 (SHA-256)</dt><dd><span class="hash" id="hash">fc32123131252475aae3b215f82c487a<wbr>75b30c4a300898eaac4560e5484c7d9e</span></dd><button type="button" class="copy" id="copy">복사</button></div>
+        <div class="tile qr" id="qr" hidden><div id="qr-code"></div><p>PC에서 보고 계신가요?<br>설치할 기기의 카메라로 QR 코드를 비추면 이 페이지가 열립니다.</p></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="final rv">
+    <img src="assets/icon.png" alt="">
+    <h2>냥이제로 1.5</h2>
+    <div class="cta">
+      <a class="btn light" href="nyangizero-1.5.apk" download data-apk>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>APK 내려받기<small>버전 1.5 · 2.0 MB</small></span>
+      </a>
+    </div>
+    <div class="meta"><span>Android 10 이상</span><span>휴대전화 · 태블릿</span></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    설치 단계의 화면은 이해를 돕기 위한 안내 그림이며, 기기에 따라 실제 화면과 다릅니다. 앱 화면은 미리보기입니다.
+    <strong>ⓒ 영주제일고등학교 오민열</strong>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+(function () {
+  var APK = 'nyangizero-1.5.apk';
+  var doc = document.documentElement, ua = navigator.userAgent || '';
+  var note = document.getElementById('apk-note');
+  var links = document.querySelectorAll('[data-apk]');
+  doc.classList.add('js');
+  function say(text) { note.textContent = text; note.hidden = false; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  // ── 옆으로 넘기는 줄: 넘기는 만큼 카드마다 --d, --a를, 줄 전체에 --p(진행)를 적는다 ──
+  function scroller(root) {
+    var track = root.querySelector('[data-track]'), items = [].slice.call(track.children);
+    var count = root.querySelector('[data-count] b'), prev = root.querySelector('[data-prev]'), next = root.querySelector('[data-next]');
+    var active = -1, waiting = false, api = {items: items, onchange: null};
+    function measure() {
+      waiting = false;
+      var tr = track.getBoundingClientRect(), mid = tr.left + tr.width / 2, best = 0, near = 1e9;
+      items.forEach(function (it, i) {
+        var r = it.getBoundingClientRect(), d = (r.left + r.width / 2 - mid) / r.width;
+        it.style.setProperty('--d', Math.max(-2, Math.min(2, d)).toFixed(3));
+        it.style.setProperty('--a', Math.min(1, Math.abs(d)).toFixed(3));
+        if (Math.abs(d) < near) { near = Math.abs(d); best = i; }
+      });
+      var max = track.scrollWidth - track.clientWidth;
+      root.style.setProperty('--p', (max > 0 ? track.scrollLeft / max : 0).toFixed(4));
+      if (best !== active) {
+        active = best;
+        items.forEach(function (it, i) { it.classList.toggle('on', i === best); });
+        if (count) count.textContent = pad(best + 1);
+        if (prev) prev.disabled = best === 0;
+        if (next) next.disabled = best === items.length - 1;
+        if (api.onchange) api.onchange(best);
+      }
+    }
+    function ask() { if (!waiting) { waiting = true; requestAnimationFrame(measure); } }
+    api.go = function (i) {
+      i = Math.max(0, Math.min(items.length - 1, i));
+      var it = items[i];
+      track.scrollTo({left: it.offsetLeft - (track.clientWidth - it.offsetWidth) / 2, behavior: 'smooth'});
+    };
+    track.addEventListener('scroll', ask, {passive: true});
+    window.addEventListener('resize', ask);
+    if (prev) prev.addEventListener('click', function () { api.go(active - 1); });
+    if (next) next.addEventListener('click', function () { api.go(active + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); api.go(active + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); api.go(active - 1); }
+    });
+    // 마우스로 잡아 끌기
+    var down = null, moved = false;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = {x: e.clientX, left: track.scrollLeft}; moved = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('drag'); }
+      if (moved) track.scrollLeft = down.left - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!down) return;
+      var was = moved; down = null;
+      if (was) { track.classList.remove('drag'); api.go(active); setTimeout(function () { moved = false; }, 0); }
+    });
+    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    measure();
+    return api;
+  }
+
+  // 주요 기능: 가운데 카드에 따라 구획의 바탕색이 바뀐다
+  var features = document.getElementById('features');
+  var f = scroller(features.querySelector('[data-hs]'));
+  f.onchange = function (i) { features.style.setProperty('--tint', f.items[i].dataset.tint); };
+
+  // 넓은 화면: 이 구획을 화면에 붙잡아 두고, 아래로 내리는 만큼 카드 줄을 옆으로 넘긴다.
+  // 줄을 직접 넘기면(버튼·끌기·방향키) 거꾸로 페이지 위치를 거기에 맞춘다.
+  (function () {
+    var pin = features.querySelector('[data-pin]'), track = features.querySelector('[data-track]');
+    if (!pin || !window.matchMedia) return;
+    var mq = window.matchMedia('(min-width:981px) and (min-height:680px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    var RATE = .7;                                   // 옆으로 1만큼 넘어가는 데 아래로 0.7
+    var on = false, max = 0, travel = 0, sent = -9, led = 0;
+    function top() { return pin.getBoundingClientRect().top + window.scrollY; }
+    function fromPage() {
+      if (!on || travel <= 0 || performance.now() - led < 160) return;
+      var x = Math.max(0, Math.min(1, (window.scrollY - top()) / travel)) * max;
+      if (Math.abs(track.scrollLeft - x) > 1.5) { sent = x; track.scrollLeft = x; }
+    }
+    function fromTrack() {
+      if (!on || travel <= 0) return;
+      var x = track.scrollLeft;
+      if (Math.abs(x - sent) <= 1.5) return;         // 페이지가 넘긴 것
+      led = performance.now(); sent = x;
+      window.scrollTo({top: top() + x / max * travel, left: 0, behavior: 'instant'});
+    }
+    function layout() {
+      if (mq.matches !== on) { on = mq.matches; features.classList.toggle('pinned', on); }
+      if (!on) { pin.style.removeProperty('--travel'); return; }
+      max = track.scrollWidth - track.clientWidth;
+      travel = Math.round(max * RATE);
+      pin.style.setProperty('--travel', travel + 'px');
+      fromPage();
+    }
+    window.addEventListener('scroll', fromPage, {passive: true});
+    track.addEventListener('scroll', fromTrack, {passive: true});
+    window.addEventListener('resize', layout);
+    if (mq.addEventListener) mq.addEventListener('change', layout);
+    layout();
+  })();
+
+  // 설치 단계: 위의 진행 줄과 번호가 따라간다
+  var steps = document.querySelector('[data-steps]');
+  var s = scroller(steps);
+  var nodes = [].slice.call(steps.querySelectorAll('[data-stepper] button'));
+  s.onchange = function (i) {
+    var step = +s.items[i].dataset.step;
+    nodes.forEach(function (b, n) { b.classList.toggle('done', n < step); b.classList.toggle('now', n === step); });
+    steps.style.setProperty('--sp', (step / (nodes.length - 1)).toFixed(3));
+  };
+  s.onchange(0);
+  nodes.forEach(function (b) { b.addEventListener('click', function () { s.go(+b.dataset.go); }); });
+
+  // 장면 바로 가기
+  var video = document.getElementById('howto');
+  document.querySelectorAll('.chips button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      video.currentTime = parseFloat(b.dataset.t);
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+      video.scrollIntoView({block: 'center', behavior: 'smooth'});
+    });
+  });
+
+  // 확인값 복사
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var text = document.getElementById('hash').textContent;
+    var done = function () { copy.textContent = '복사했습니다'; setTimeout(function () { copy.textContent = '복사'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+  });
+
+  // 화면을 내릴 때: 위쪽 줄의 그림자, 머리 그림의 어긋남, 구획이 올라오는 움직임
+  var nav = document.getElementById('nav'), hero = document.getElementById('hero'), busy = false;
+  function onScroll() {
+    busy = false;
+    var y = window.scrollY || 0;
+    nav.classList.toggle('scrolled', y > 30);
+    if (y < 1400) hero.style.setProperty('--sy', y.toFixed(0));
+  }
+  window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  var rv = [].slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    rv.forEach(function (e) { io.observe(e); });
+    setTimeout(function () { rv.forEach(function (e) { e.classList.add('in'); }); }, 2500);   // 화면이 스스로 내려가지 않는 곳에서도 제자리에
+  } else rv.forEach(function (e) { e.classList.add('in'); });
+
+  // 앱 안의 브라우저, Android가 아닌 기기 안내
+  if (/KAKAOTALK|NAVER\(inapp|Line\/|Instagram|FBAN|FBAV/i.test(ua)) {
+    say('앱 안에서 연 화면에서는 파일이 받아지지 않을 수 있습니다. 메뉴에서 ‘다른 브라우저로 열기’를 선택해 주세요.');
+  } else if (!/Android/i.test(ua)) {
+    say('지금 보고 계신 기기는 Android가 아닙니다. 설치할 Android 기기에서 이 페이지를 열어 주세요.');
+  }
+
+  // 설치 파일이 이 주소에 올라와 있는지 확인한다. 없으면(미리보기 등) 받을 수 없다고 알리고 버튼을 막는다.
+  function block() {
+    links.forEach(function (a) { a.setAttribute('aria-disabled', 'true'); a.removeAttribute('href'); a.removeAttribute('download'); });
+    say('이 화면은 미리보기라서 설치 파일을 받을 수 없습니다. 실제 배포 주소에서 내려받아 주세요.');
+  }
+  // 다른 화면 안에 끼워 넣어진 경우(미리보기 창 등)에는 브라우저가 내려받기를 막으므로 처음부터 막아 둔다.
+  if (window.top !== window.self) {
+    block();
+  } else if (location.protocol === 'http:' || location.protocol === 'https:') {
+    fetch(APK, {method: 'HEAD'}).then(function (r) {
+      var page = /text\/html/i.test(r.headers.get('content-type') || '');   // 없는 주소에 안내 페이지를 대신 주는 서버
+      if (r.ok && !page) showQr(); else if (r.status === 404 || page) block();
+    }).catch(function () {});
+  }
+
+  // PC에서 열었을 때: 설치할 기기로 옮겨 열 수 있게 QR 코드를 보여 준다(파일이 올라와 있는 실제 주소에서만).
+  function showQr() {
+    if (/Android|iPhone|iPad/i.test(ua)) return;
+    var draw = function () {
+      if (typeof qrcode !== 'function') return;
+      var q = qrcode(0, 'M');
+      q.addData(location.href.split('#')[0]);
+      q.make();
+      document.getElementById('qr-code').innerHTML = q.createSvgTag({cellSize: 3, margin: 2});
+      document.getElementById('qr').hidden = false;
+    };
+    if (document.readyState === 'complete') draw(); else window.addEventListener('load', draw);
+  }
+})();
+</script>
+</body>
+</html>
