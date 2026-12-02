@@ -243,10 +243,14 @@ h2{font-weight:800;font-size:clamp(32px,4.6vw,54px);line-height:1.18;letter-spac
 .tile dt{font-size:14px;color:var(--mute);font-weight:600}
 .tile dd{margin-top:6px;font-size:19px;line-height:1.4;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tile dd small{display:block;font-size:14.5px;font-weight:500;color:var(--mute);margin-top:2px;letter-spacing:0}
-.tile.wide{grid-column:1 / -1;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
-.tile.wide dd{grid-column:1}
-.hash{font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;line-height:1.6;font-weight:400;letter-spacing:0;word-break:normal;overflow-wrap:normal}
-.copy{grid-column:2;grid-row:1 / span 2;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--mint);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.tile.permissions{grid-column:span 2}
+.integrity{margin-top:16px;color:var(--soft)}
+.integrity summary{cursor:pointer;width:fit-content;padding:10px 2px;font-size:14px;font-weight:600}
+.integrity summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.integrity-panel{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+.integrity-label{font-size:13px;font-weight:600}
+.hash{min-width:0;flex:1 1 22em;font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:14px;line-height:1.6;font-weight:400;letter-spacing:0;word-break:normal;overflow-wrap:anywhere;user-select:all}
+.copy{font-size:14.5px;font-weight:700;color:var(--ink);background:var(--mint);border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
 .copy:hover{background:#C6F8E4}
 .tile.qr{grid-column:1 / -1;display:flex;gap:20px;align-items:center}
 .tile.qr div{line-height:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
@@ -310,8 +314,8 @@ footer strong{display:block;color:var(--soft);font-weight:600;margin-top:6px}
   .stepper::before,.stepper .fill{top:17px}
   .note{grid-template-columns:1fr;padding:24px 22px 26px}
   .tiles{grid-template-columns:1fr}
-  .tile.wide{grid-template-columns:1fr}
-  .copy{grid-column:1;grid-row:auto;justify-self:start}
+  .tile.permissions{grid-column:auto}
+  .integrity-panel .hash{flex-basis:100%}
   .hs-ui{gap:12px}
   .rings{width:260px;height:260px}
 }
@@ -634,11 +638,17 @@ footer strong{display:block;color:var(--soft);font-weight:600;margin-top:6px}
         <div class="tile"><dt>버전</dt><dd>1.5<small>2026. 12. 2. 배포</small></dd></div>
         <div class="tile"><dt>설치 파일</dt><dd>2.0 MB<small>nyangizero-1.5.apk</small></dd></div>
         <div class="tile"><dt>지원 기기</dt><dd>Android 10 이상<small>휴대전화, 태블릿</small></dd></div>
-        <div class="tile"><dt>사용 권한</dt><dd>위치 · 근처 기기 · 알림<small>인터넷 권한 없음</small></dd></div>
-        <div class="tile"><dt>만든 사람</dt><dd>오민열<small>영주제일고등학교</small></dd></div>
-        <div class="tile wide"><dt>파일 확인값 (SHA-256)</dt><dd><span class="hash" id="hash">fc32123131252475aae3b215f82c487a<wbr>75b30c4a300898eaac4560e5484c7d9e</span></dd><button type="button" class="copy" id="copy">복사</button></div>
+        <div class="tile permissions"><dt>사용 권한</dt><dd>위치 · 근처 기기 · 알림<small>인터넷 권한 없음</small></dd></div>
         <div class="tile qr" id="qr" hidden><div id="qr-code"></div><p>PC에서 보고 계신가요?<br>설치할 기기의 카메라로 QR 코드를 비추면 이 페이지가 열립니다.</p></div>
       </dl>
+      <details class="integrity">
+        <summary>파일 무결성 확인</summary>
+        <div class="integrity-panel">
+          <span class="integrity-label">SHA-256</span>
+          <code class="hash" id="hash">fc32123131252475aae3b215f82c487a75b30c4a300898eaac4560e5484c7d9e</code>
+          <button type="button" class="copy" id="copy">복사</button>
+        </div>
+      </details>
     </div>
   </section>
 
